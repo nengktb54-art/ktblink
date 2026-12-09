@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รวมลิงก์ สภ.กระทุ่มแบน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --pastel-blue: #dff2fe;
+      --pastel-blue-deep: #bae6fd;
+      --cute-purple: #f3e8ff;
+      --cute-purple-deep: #e9d5ff;
+      --soft-pink: #fce7f3;
+      --soft-pink-deep: #fbcfe8;
+      --text-main: #3b2f4a;
+      --text-sub: #6b5b7b;
+      --white-glass: rgba(255, 255, 255, 0.78);
+      --border-soft: rgba(255, 255, 255, 0.9);
+      --shadow-soft: 0 10px 25px -5px rgba(167, 139, 250, 0.16), 0 4px 10px -2px rgba(244, 114, 182, 0.12);
+      --shadow-hover: 0 16px 32px -6px rgba(139, 92, 246, 0.24), 0 8px 16px -4px rgba(236, 72, 153, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Sarabun', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--pastel-blue) 0%, var(--cute-purple) 52%, var(--soft-pink) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      padding: 24px 16px 36px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .app-wrapper {
+        padding: 32px 24px 44px 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .app-wrapper {
+        padding: 40px 36px 48px 36px;
+      }
+    }
+
+    .header-banner {
+      width: 100%;
+      background: var(--white-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(186, 230, 253, 0.35), rgba(233, 213, 255, 0.35), rgba(251, 207, 232, 0.35));
+      z-index: 0;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--pastel-blue-deep), var(--cute-purple-deep), var(--soft-pink-deep));
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(168, 85, 247, 0.12);
+    }
+
+    .header-title {
+      font-size: clamp(1.45rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      color: #4c2a6e;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .header-subtitle {
+      font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+      color: var(--text-sub);
+      font-weight: 400;
+    }
+
+    .search-bar-wrap {
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      color: #9333ea;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 13px 44px 13px 46px;
+      box-shadow: var(--shadow-soft);
+      outline: none;
+      transition: all 0.22s ease;
+    }
+
+    .search-input::placeholder {
+      color: #8b7a9e;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: #d8b4fe;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 14px;
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: background 0.2s ease;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-btn:hover {
+      background: #fbcfe8;
+      color: #be185d;
+    }
+
+    .links-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .links-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .links-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .links-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      min-height: 138px;
+      padding: 16px 16px 54px 16px;
+      border-radius: 22px;
+      text-decoration: none;
+      color: var(--text-main);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    @media (min-width: 640px) {
+      .link-card {
+        min-height: 156px;
+        padding: 20px 20px 64px 20px;
+        border-radius: 24px;
+      }
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: #ffffff;
+    }
+
+    .link-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .card-theme-blue {
+      background: linear-gradient(145deg, rgba(240, 249, 255, 0.94) 0%, rgba(224, 242, 254, 0.92) 60%, rgba(186, 230, 253, 0.86) 100%);
+    }
+
+    .card-theme-purple {
+      background: linear-gradient(145deg, rgba(250, 245, 255, 0.94) 0%, rgba(243, 232, 255, 0.92) 60%, rgba(233, 213, 255, 0.86) 100%);
+    }
+
+    .card-theme-pink {
+      background: linear-gradient(145deg, rgba(253, 242, 248, 0.94) 0%, rgba(252, 231, 243, 0.92) 60%, rgba(251, 207, 232, 0.86) 100%);
+    }
+
+    .card-bg-icon {
+      position: absolute;
+      right: -6px;
+      bottom: -8px;
+      font-size: 4.3rem;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card-bg-icon {
+        right: 4px;
+        bottom: -6px;
+        font-size: 5.4rem;
+      }
+    }
+
+    .link-card:hover .card-bg-icon {
+      transform: scale(1.08) rotate(-6deg);
+    }
+
+    .card-theme-blue .card-bg-icon {
+      color: rgba(56, 189, 248, 0.26);
+    }
+
+    .card-theme-purple .card-bg-icon {
+      color: rgba(168, 85, 247, 0.24);
+    }
+
+    .card-theme-pink .card-bg-icon {
+      color: rgba(244, 114, 182, 0.27);
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .card-title {
+      font-size: clamp(0.92rem, 1.55vw, 1.12rem);
+      font-weight: 700;
+      line-height: 1.42;
+      color: #38244d;
+      word-break: break-word;
+    }
+
+    .card-note {
+      margin-top: 6px;
+      font-size: clamp(0.76rem, 1.2vw, 0.88rem);
+      font-weight: 500;
+      line-height: 1.35;
+      color: #6b547e;
+    }
+
+    .empty-state {
+      display: none;
+      width: 100%;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--white-glass);
+      border-radius: 22px;
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-sub);
+      font-size: 1rem;
+      margin-top: 12px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .site-footer {
+      width: 100%;
+      margin-top: 28px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(240, 249, 255, 0.9) 0%, rgba(250, 245, 255, 0.9) 52%, rgba(253, 242, 248, 0.9) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+      color: var(--text-main);
+    }
+
+    .footer-bg-icon {
+      position: absolute;
+      right: 4px;
+      bottom: -8px;
+      font-size: 4.8rem;
+      line-height: 1;
+      color: rgba(168, 85, 247, 0.16);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--pastel-blue-deep), var(--cute-purple-deep), var(--soft-pink-deep));
+      color: #4c2a6e;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(168, 85, 247, 0.12);
+    }
+
+    .footer-details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      font-size: clamp(0.88rem, 1.45vw, 1rem);
+      font-weight: 600;
+      color: #38244d;
+    }
+
+    .footer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .footer-item i.fa-user-shield {
+      color: #7e22ce;
+    }
+
+    .footer-item i.fa-building-shield {
+      color: #0284c7;
+    }
+
+    .footer-hotline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: #9d174d;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .footer-hotline:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="header-banner">
+      <div class="header-content">
+        <div class="header-badge">
+          <i class="fa-solid fa-shield-heart"></i>
+          <span>สถานีตำรวจภูธรกระทุ่มแบน</span>
+        </div>
+        <h1 id="pageTitle" class="header-title">รวมลิงก์ สภ.กระทุ่มแบน</h1>
+        <p class="header-subtitle">ศูนย์รวมแบบสำรวจ ระบบฐานข้อมูล และลิงก์ปฏิบัติงานสำหรับเจ้าหน้าที่</p>
+      </div>
+    </header>
+
+    <div class="search-bar-wrap">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="ค้นหาระบบ หรือหัวข้อลิงก์..."
+          autocomplete="off"
+        >
+        <button type="button" id="clearBtn" class="clear-btn" title="ล้างคำค้นหา" aria-label="ล้างคำค้นหา">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <main id="linksGrid" class="links-grid"></main>
+
+    <div id="emptyState" class="empty-state">
+      <i class="fa-regular fa-face-sad-tear" style="font-size: 1.8rem; margin-bottom: 8px; display: block; color: #a855f7;"></i>
+      ไม่พบรายการที่ตรงกับคำค้นหา
+    </div>
+
+    <footer class="site-footer">
+      <i class="fa-solid fa-code footer-bg-icon" aria-hidden="true"></i>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <i class="fa-solid fa-laptop-code"></i>
+          <span>Dev&amp;De$ign</span>
+        </div>
+        <div class="footer-details">
+          <span class="footer-item">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>พ.ต.ท.อนุชา ผลอินทร์ สวป.(ชส.)</span>
+          </span>
+          <span class="footer-item">
+            <i class="fa-solid fa-building-shield"></i>
+            <span>สภ.กระทุ่มแบน</span>
+          </span>
+          <a href="tel:0858100759" class="footer-hotline" title="โทรสายด่วน 0858100759">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>สายด่วน 0858100759</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let LINKS_DATA = [];
+
+    const pageTitleEl = document.getElementById("pageTitle");
+    const linksGrid = document.getElementById("linksGrid");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const emptyState = document.getElementById("emptyState");
+
+    function renderCards(items) {
+      linksGrid.innerHTML = "";
+
+      if (!items.length) {
+        emptyState.classList.add("visible");
+        return;
+      }
+
+      emptyState.classList.remove("visible");
+
+      items.forEach((item) => {
+        const card = document.createElement("a");
+        card.href = item.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.className = `link-card ${item.theme}`;
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "card-title";
+        titleEl.textContent = item.title;
+
+        content.appendChild(titleEl);
+
+        if (item.note) {
+          const noteEl = document.createElement("div");
+          noteEl.className = "card-note";
+          noteEl.textContent = item.note;
+          content.appendChild(noteEl);
+        }
+
+        const bgIcon = document.createElement("i");
+        bgIcon.className = `fa-solid ${item.icon} card-bg-icon`;
+        bgIcon.setAttribute("aria-hidden", "true");
+
+        card.appendChild(content);
+        card.appendChild(bgIcon);
+        linksGrid.appendChild(card);
+      });
+    }
+
+    async function loadLinks() {
+      try {
+        const res = await fetch("/api/links");
+        const data = await res.json();
+        if (data.pageTitle) {
+          document.title = data.pageTitle;
+          pageTitleEl.textContent = data.pageTitle;
+        }
+        LINKS_DATA = Array.isArray(data.links) ? data.links : [];
+        renderCards(LINKS_DATA);
+      } catch (err) {
+        console.error("โหลดข้อมูลลิงก์ไม่สำเร็จ:", err);
+      }
+    }
+
+    searchInput.addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+      clearBtn.classList.toggle("visible", q.length > 0);
+
+      if (!q) {
+        renderCards(LINKS_DATA);
+        return;
+      }
+
+      const filtered = LINKS_DATA.filter((item) => {
+        const titleMatch = item.title.toLowerCase().includes(q);
+        const noteMatch = (item.note || "").toLowerCase().includes(q);
+        return titleMatch || noteMatch;
+      });
+
+      renderCards(filtered);
+    });
+
+    clearBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      clearBtn.classList.remove("visible");
+      renderCards(LINKS_DATA);
+      searchInput.focus();
+    });
+
+    loadLinks();
+  </script>
+</body>
+</html>
