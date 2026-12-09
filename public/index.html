@@ -479,11 +479,11 @@
         <div class="footer-details">
           <span class="footer-item">
             <i class="fa-solid fa-user-shield"></i>
-            <span>พ.ต.ท.อนุชา ผลอินทร์ สวป.(ชส.)</span>
+            <span>พ.ต.ท.อนุชา ผลอินทร์</span>
           </span>
           <span class="footer-item">
             <i class="fa-solid fa-building-shield"></i>
-            <span>สภ.กระทุ่มแบน</span>
+            <span>สวป.(ชส.) สภ.กระทุ่มแบน</span>
           </span>
           <a href="tel:0858100759" class="footer-hotline" title="โทรสายด่วน 0858100759">
             <i class="fa-solid fa-phone-volume"></i>
@@ -508,6 +508,10 @@
 
       if (!items.length) {
         emptyState.classList.add("visible");
+        emptyState.innerHTML = `
+          <i class="fa-regular fa-face-sad-tear" style="font-size: 1.8rem; margin-bottom: 8px; display: block; color: #a855f7;"></i>
+          ไม่พบรายการที่ตรงกับคำค้นหา
+        `;
         return;
       }
 
@@ -548,7 +552,10 @@
 
     async function loadLinks() {
       try {
-        const res = await fetch("/api/links");
+        const res = await fetch("/api/links", { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
         const data = await res.json();
         if (data.pageTitle) {
           document.title = data.pageTitle;
@@ -558,6 +565,12 @@
         renderCards(LINKS_DATA);
       } catch (err) {
         console.error("โหลดข้อมูลลิงก์ไม่สำเร็จ:", err);
+        linksGrid.innerHTML = "";
+        emptyState.classList.add("visible");
+        emptyState.innerHTML = `
+          <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.8rem; margin-bottom: 8px; display: block; color: #e11d48;"></i>
+          ไม่สามารถโหลดรายการลิงก์ได้ (${err.message})
+        `;
       }
     }
 
